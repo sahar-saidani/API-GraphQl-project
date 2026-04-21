@@ -1,0 +1,53 @@
+{
+  "name": "recette-api",
+  "version": "1.0.0",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "start:api": "node server.js",
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "keycloak:up": "docker compose -f docker-compose.keycloak.yml up -d",
+    "keycloak:down": "docker compose -f docker-compose.keycloak.yml down",
+    "keycloak:logs": "docker compose -f docker-compose.keycloak.yml logs -f keycloak",
+    "keycloak:config": "docker compose -f docker-compose.keycloak.yml config",
+    "import": "node importData.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "@apollo/client": "^3.14.0",
+    "@graphql-tools/schema": "^10.0.25",
+    "apollo-server-express": "^3.13.0",
+    "axios": "^1.14.0",
+    "body-parser": "^2.2.2",
+    "cors": "^2.8.6",
+    "dataloader": "^2.2.3",
+    "date-fns": "^4.1.0",
+    "esbuild": "^0.28.0",
+    "express": "^4.18.2",
+    "graphql": "^16.13.2",
+    "graphql-subscriptions": "^3.0.0",
+    "graphql-ws": "^5.16.2",
+    "keycloak-js": "^26.2.1",
+    "lucide-react": "^0.525.0",
+    "mongoose": "^9.3.3",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "sonner": "^1.7.4",
+    "subscriptions-transport-ws": "^0.11.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.1.12",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.7.0",
+    "tailwindcss": "^4.1.12",
+    "typescript": "^5.9.2",
+    "vite": "^5.4.21"
+  }
+}

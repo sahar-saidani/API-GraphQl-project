@@ -1,0 +1,95 @@
+{
+  "realm": "recette-realm",
+  "enabled": true,
+  "displayName": "Recette Realm",
+  "registrationAllowed": false,
+  "loginWithEmailAllowed": true,
+  "duplicateEmailsAllowed": false,
+  "resetPasswordAllowed": false,
+  "rememberMe": true,
+  "roles": {
+    "realm": [
+      {
+        "name": "reader",
+        "description": "Lecture des recettes"
+      },
+      {
+        "name": "writer",
+        "description": "Creation de recettes"
+      }
+    ]
+  },
+  "clients": [
+    {
+      "clientId": "recette-spa",
+      "name": "Recette SPA",
+      "enabled": true,
+      "publicClient": true,
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": false,
+      "implicitFlowEnabled": false,
+      "serviceAccountsEnabled": false,
+      "redirectUris": [
+        "http://localhost:4000/dashboard.html",
+        "http://localhost:4000/dashboard.html*"
+      ],
+      "webOrigins": [
+        "http://localhost:4000"
+      ],
+      "attributes": {
+        "pkce.code.challenge.method": "S256"
+      },
+      "protocol": "openid-connect"
+    },
+    {
+      "clientId": "recette-api",
+      "name": "Recette GraphQL API",
+      "enabled": true,
+      "publicClient": false,
+      "secret": "recette-api-secret",
+      "standardFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": true,
+      "protocol": "openid-connect"
+    }
+  ],
+  "users": [
+    {
+      "username": "chefadmin",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Chef",
+      "lastName": "Admin",
+      "email": "chefadmin@recette.local",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "chef1234",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "reader",
+        "writer"
+      ]
+    },
+    {
+      "username": "observer",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Lecteur",
+      "lastName": "Demo",
+      "email": "observer@recette.local",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "observer123",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "reader"
+      ]
+    }
+  ]
+}
